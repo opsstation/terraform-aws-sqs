@@ -23,14 +23,14 @@ variable "label_order" {
   default     = []
   description = "Label order, e.g. `name`,`application`."
 }
-
+# tflint-ignore: terraform_unused_declarations
 variable "attributes" {
   type        = list(any)
   default     = []
   description = "Additional attributes (e.g. `1`)."
 }
 
-
+# tflint-ignore: terraform_unused_declarations
 variable "managedby" {
   type        = string
   default     = "opsstation"
