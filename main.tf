@@ -2,20 +2,33 @@
 #Description : This terraform module is designed to generate consistent label names and tags
 #              for resources. You can use terraform-labels to implement a strict naming
 #              convention.
-module "labels" {
-  source = "git::https://github.com/opsstation/terraform-aws-labels.git?ref=v1.0.0"
 
+##----------------------------------------------------------------------------------
+## Labels module callled that will be used for naming and tags.
+##----------------------------------------------------------------------------------
+
+module "labels" {
+  source      = "opsstation/labels/multicloud"
+  version     = "1.0.0"
   name        = var.name
-  repository  = var.repository
   environment = var.environment
-  managedby   = var.managedby
-  attributes  = var.attributes
+  repository  = var.repository
   label_order = var.label_order
+  attributes  = ["v2"]
+
+  extra_tags = {
+    Owner      = "Sohan"
+    CostCenter = "Finance"
+  }
 }
 
 # Module      : SQS
 # Description : Terraform module to create SQS resource on AWS for managing queue.
 #tfsec:ignore:aws-sqs-enable-queue-encryption
+##----------------------------------------------------------------------------------
+## Creates and manages an Amazon SQS queue with standard naming and tagging.
+##----------------------------------------------------------------------------------
+
 resource "aws_sqs_queue" "default" {
   count = var.enabled ? 1 : 0
 
